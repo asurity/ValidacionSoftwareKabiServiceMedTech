@@ -1,0 +1,560 @@
+/* ==========================================================================
+   ESTILOS PARA PRESENTACIÓN - PLAN DE VALIDACIÓN KABISERVICE
+   ========================================================================== */
+
+/* Título principal de cada list-item antes de la lista anidada */
+.list-item-title {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 1.08rem;
+    margin-bottom: 4px;
+    display: block;
+}
+
+/* ==========================================================================
+   VARIABLES CSS - PALETA DE COLORES Y CONFIGURACIÓN
+   ========================================================================== */
+:root {
+    /* Blue gradient palette derived from logo */
+    --blue-dark: #0b3558; /* deep navy */
+    --blue-mid: #1672b8; /* mid blue */
+    --blue-light: #7fc3ff; /* light sky */
+    --background-start: #eaf6ff;
+    --background-end: #f5fbff;
+    --background-color: linear-gradient(180deg, var(--background-start) 0%, var(--background-end) 100%);
+    --card-background: #ffffff;
+    --accent-color: var(--blue-mid);
+    --primary-color: var(--blue-dark);
+    --text-color: #0f2a44;
+    --light-text-color: #6b88a3;
+    --green: #0b763a;
+    --red: #d41818;
+}
+
+/* ==========================================================================
+   ESTILOS BASE Y LAYOUT PRINCIPAL
+   ========================================================================== */
+body {
+    font-family: 'Lexend', sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    line-height: 1.6;
+    padding: 0;
+    overflow: hidden; /* Evita scroll vertical en la presentación */
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: hidden; /* Evita scroll en el área de presentación */
+    position: relative;
+    padding: 96px 0 60px 0; /* Mantenemos padding para header/footer */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==========================================================================
+   SLIDES - CONFIGURACIÓN Y TRANSICIONES
+   ========================================================================== */
+/* Slides: cada diapositiva ocupa el 100% de la pantalla */
+.slide {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    background: var(--card-background); /* Fondo blanco por defecto */
+    border-radius: 0;
+    box-shadow: none; 
+    padding: 30px 60px 20px 60px; /* Reducido padding superior e inferior */
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    opacity: 0;
+    transform: scale(0.98);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease-in-out;
+    position: absolute; 
+    box-sizing: border-box; 
+}
+
+/* Slides de contenido (excepto portada): fondo blanco y sin bordes */
+#slide-1, #slide-2, #slide-3, #slide-4, #slide-5, #slide-6, #slide-7, #slide-8 {
+    background: var(--card-background);
+    border-radius: 0;
+    box-shadow: none;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    top: 0;
+    left: 0;
+    transform: none;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease-in-out;
+}
+
+.slide.showing { 
+    display: flex; 
+}
+
+.slide.in { 
+    opacity: 1; 
+    transform: translate(-50%, -50%) scale(1); 
+}
+
+.slide.out { 
+    opacity: 0; 
+    transform: translate(-50%, -50%) scale(1.02); 
+}
+
+/* Portada: slide 0, ocupa toda la pantalla y no usa transformaciones */
+#slide-0.slide.in { 
+    transform: none; 
+}
+
+#slide-0.slide.out { 
+    transform: none; 
+}
+
+/* ==========================================================================
+   TIPOGRAFÍA - TÍTULOS Y TEXTO
+   ========================================================================== */
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 0.2em;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--accent-color);
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--blue-light);
+    width: 100%;
+}
+
+/* ==========================================================================
+   SLIDE 0 - PORTADA
+   ========================================================================== */
+.slide-cover {
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: center;
+    background: transparent !important;
+    box-shadow: none !important;
+    width: 100vw;
+    height: 100vh;
+    padding: 32px 0 0 0;
+}
+
+.slide-cover h1 {
+    font-size: 4rem;
+    margin-bottom: 0.5em;
+}
+
+.slide-cover p {
+    font-size: 1.8rem;
+    color: var(--light-text-color);
+    font-weight: 300;
+    margin-top: 0;
+}
+
+/* Etiqueta de versión (no usada actualmente) */
+.slide-cover .version-tag {
+    font-size: 1rem;
+    font-weight: 600;
+    background: var(--accent-color);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin-top: 20px;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   CONTENT-LIST - LISTAS DE CONTENIDO Y TARJETAS
+   ========================================================================== */
+.content-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto; /* Centrar horizontalmente */
+    width: 100%;
+    max-height: calc(100vh - 240px); /* Altura disponible menos header, footer y padding */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); /* 2 columnas en desktop */
+    gap: 20px;
+    overflow-y: auto; /* Habilitar scroll vertical */
+    overflow-x: hidden; /* Evitar scroll horizontal */
+    flex-grow: 1;
+    padding-right: 10px; /* Espacio para la barra de scroll */
+    padding-bottom: 20px; /* Espacio adicional al final del scroll */
+}
+
+/* Estilo personalizado para la barra de scroll */
+.content-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.content-list::-webkit-scrollbar-track {
+    background: rgba(127, 195, 255, 0.1);
+    border-radius: 10px;
+}
+
+.content-list::-webkit-scrollbar-thumb {
+    background: var(--blue-mid);
+    border-radius: 10px;
+}
+
+.content-list::-webkit-scrollbar-thumb:hover {
+    background: var(--blue-dark);
+}
+
+/* Slides 1, 2, 3 y 4: usa flexbox para centrar y dimensionar las tarjetas */
+.slide#slide-1 .content-list,
+.slide#slide-2 .content-list,
+.slide#slide-3 .content-list,
+.slide#slide-4 .content-list,
+.slide#slide-5 .content-list,
+.slide#slide-6 .content-list,
+.slide#slide-7 .content-list,
+.slide.two-column-layout .content-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centrar las dos tarjetas verticalmente */
+    align-items: center; /* Centrar las tarjetas horizontalmente */
+    gap: 30px;
+    width: 100%;
+    max-width: none;
+}
+
+.slide#slide-1 .list-item,
+.slide#slide-2 .list-item,
+.slide#slide-3 .list-item,
+.slide#slide-4 .list-item,
+.slide#slide-5 .list-item,
+.slide#slide-6 .list-item,
+.slide#slide-7 .list-item,
+.slide.two-column-layout .list-item {
+    width: 95%;
+    border-left: 5px solid var(--accent-color);
+}
+
+/* ==========================================================================
+   SISTEMA DE COMPONENTES - BANNER DE DÍAS
+   ========================================================================== */
+.days-banner {
+    text-align: center;
+    margin: 20px 0;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-dark));
+    color: white;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   SISTEMA DE COMPONENTES - LAYOUT DE 2 COLUMNAS
+   ========================================================================== */
+
+/* Estilos para títulos dentro de slides con two-column-layout */
+.two-column-layout h1 {
+    color: var(--primary-color) !important;
+    font-size: 2.2rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 15px !important;
+    text-align: center !important;
+}
+
+.two-column-layout h2 {
+    color: var(--secondary-color) !important;
+    font-size: 1.15rem !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 15px !important;
+    border-bottom: 3px solid var(--blue-light) !important;
+    text-align: justify !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: calc(100% + 120px) !important;
+    margin-left: -60px !important;
+    margin-right: -60px !important;
+    padding-left: 60px !important;
+    padding-right: 60px !important;
+    box-sizing: border-box !important;
+}
+.two-column-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px !important;
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-height: calc(100vh - 240px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex-grow: 1;
+    padding-right: 10px;
+    padding-bottom: 20px;
+}
+
+/* ==========================================================================
+   LIST-ITEM - TARJETAS DE CONTENIDO
+   ========================================================================== */
+.list-item {
+    background: #f8fbff;
+    border-left: 5px solid var(--accent-color);
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 1.0rem;
+    line-height: 1.5;
+    box-shadow: 0 4px 10px rgba(11,53,88,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    gap: 15px;
+    align-items: center; /* Alinear contenido en el centro vertical */
+    width: 100%; /* Ocupar todo el ancho disponible */
+    min-height: 150px;
+    text-align: justify;
+}
+
+.list-item p {
+    text-align: justify !important;
+}
+
+.list-item .nested-doc-list {
+    text-align: justify;
+}
+
+.list-item .nested-doc-list li {
+    text-align: justify;
+}
+
+.list-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(11,53,88,0.1);
+}
+
+.list-item strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   ICONOS
+   ========================================================================== */
+.icon-container {
+    flex-shrink: 0;
+    padding-top: 0; /* Eliminado el padding top para centrado por 'align-items: center' */
+    transform: scale(1.5);
+    margin-right: 20px;
+}
+
+.icon-container svg {
+    color: var(--accent-color);
+    width: 24px;
+    height: 24px;
+}
+
+/* ==========================================================================
+   LISTAS ANIDADAS
+   ========================================================================== */
+.nested-doc-list {
+    list-style: disc;
+    margin: 10px 0 0 15px;
+    padding: 0;
+    font-size: 0.95em;
+    color: var(--text-color);
+    line-height: 1.4;
+}
+
+.nested-doc-list li {
+    margin-bottom: 5px;
+    padding: 0 16px;
+    border-left: none;
+    background: none;
+    box-shadow: none;
+    display: list-item; /* Deshacer el display: flex de list-item padre */
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   NAVEGACIÓN Y CONTROLES
+   ========================================================================== */
+.navigation {
+    position: fixed;
+    bottom: 30px;
+    right: 32px;
+    display: flex;
+    gap: 15px;
+    z-index: 90;
+}
+
+.counter {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,0.95);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 1.0rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(11,53,88,0.08);
+    z-index: 90;
+}
+
+.navigation button {
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-dark));
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 1.0rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 15px rgba(22,114,184,0.3);
+}
+
+.navigation button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(22,114,184,0.4);
+}
+
+.navigation button:disabled {
+    background: #a9c5df;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* ==========================================================================
+   FOOTER CORPORATIVO
+   ========================================================================== */
+footer.brand-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(90deg, rgba(11,53,88,0.02), rgba(127,195,255,0.05));
+    border-top: 1px solid rgba(11,53,88,0.06);
+    color: var(--light-text-color);
+    font-size: 0.8rem;
+    padding: 0 32px;
+    z-index: 60;
+    overflow: hidden;
+}
+
+.brand-footer .meta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.brand-footer .meta .sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(11,53,88,0.1);
+    display: inline-block;
+}
+
+/* ==========================================================================
+   SLIDE 6 - ESTADO ACTUAL
+   ========================================================================== */
+#slide-6 {
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center;
+}
+
+#slide-6 h1 {
+    font-size: 3.5rem;
+    color: var(--green); /* Color verde para indicar progreso */
+    margin-bottom: 20px;
+}
+
+#slide-6 h2 {
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    border-bottom: none;
+    margin-bottom: 40px;
+    max-width: 800px;
+}
+
+#slide-6 .current-status-icon {
+    transform: scale(3);
+    color: var(--green);
+    margin-bottom: 60px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN - PANTALLAS PEQUEÑAS
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .slide {
+        padding: 30px 40px;
+    }
+    
+    h1 { 
+        font-size: 2rem; 
+    }
+    
+    h2 { 
+        font-size: 1.1rem; 
+    }
+    
+    .content-list {
+        grid-template-columns: 1fr; 
+        gap: 15px;
+    }
+    
+    /* Slides 1, 2, 3 y 4 en móvil se convierten a 1 columna */
+    .slide#slide-1 .content-list,
+    .slide#slide-2 .content-list,
+    .slide#slide-3 .content-list,
+    .slide#slide-4 .content-list,
+    .slide.two-column-layout .content-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .list-item {
+        font-size: 0.95rem;
+        padding: 15px;
+    }
+    
+    .navigation {
+        bottom: 56px;
+        right: 50%;
+        transform: translateX(50%);
+        gap: 10px;
+    }
+    
+    .counter {
+        display: none; 
+    }
+}

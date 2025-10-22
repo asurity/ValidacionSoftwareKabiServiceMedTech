@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KabiService - Medtech</title>
+    <!-- Tipografía profesional Lexend -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos Lucide: iconografía SVG para los slides -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Estilos del Gantt Chart -->
+    <link rel="stylesheet" href="gantt-styles.css">
+</head>
+<body onload="lucide.createIcons()">
+
+    <div class="container">
+        <div class="accent" aria-hidden="true">
+        </div>
+
+    <!-- Slide 0: Portada formal. Presenta el título, referencia SOP y autores. -->
+        <div class="slide slide-cover active" id="slide-0">
+            <img src="logo.png" alt="Logo Fresenius Kabi" style="display:block; margin: 0 auto 16px auto; max-width: 180px; height: auto;">
+            <div style="margin-top: 0;">
+                <h1>Plan de trabajo para validación de software KabiService</h1>
+                <h1>Medtech</h1>
+                <p>Referencia: PE-VA-002 VALIDACIÓN DE SISTEMAS COMPUTARIZADOS</p>
+                <div style="margin-top: 50px;">
+                    <p style="font-size: 1.1rem; color: var(--primary-color);"><strong>Preparado por:</strong> Pablo Guerrero</p>
+                    <p style="font-size: 1.1rem; color: var(--primary-color);"><strong>Fecha: </strong><span id="coverDate"></span></p>
+                </div>
+            </div>
+        </div>
+
+
+    <!-- Slide 1: Fase 1 - Planificación y Especificación (Parte 1) -->
+        <div class="slide two-column-layout" id="slide-1">
+            <!-- Contenido generado dinámicamente por app.js -->
+        </div>
+
+    <!-- Slide 2: Fase 1 - Planificación y Especificación (Parte 2) -->
+        <div class="slide two-column-layout" id="slide-2">
+            <!-- Contenido generado dinámicamente por app.js -->
+        </div>
+
+    <!-- Slide 3: Fase 2 - Ejecución de la Validación (Parte 1) -->
+        <div class="slide two-column-layout" id="slide-3">
+            <!-- Contenido generado dinámicamente por app.js -->
+        </div>
+
+    <!-- Slide 4: Fase 2 - Ejecución de la Validación (Parte 2) -->
+        <div class="slide two-column-layout" id="slide-4">
+            <!-- Contenido generado dinámicamente por app.js -->
+        </div>
+
+    <!-- Slide 5: Fase 2 - Ejecución de la Validación (Parte 3) -->
+        <div class="slide two-column-layout" id="slide-5">
+            <!-- Contenido generado dinámicamente por app.js -->
+        </div>
+
+    <!-- Slide 6: Fase 3 - Elaboración del Informe y Cierre (Parte 1) -->
+        <div class="slide two-column-layout" id="slide-6">
+            <!-- Contenido generado dinámicamente por app.js -->
+        </div>
+
+    <!-- Slide 7: Fase 3 - Elaboración del Informe y Cierre (Parte 2) -->
+        <div class="slide two-column-layout" id="slide-7">
+            <!-- Contenido generado dinámicamente por app.js -->
+        </div>
+
+    <!-- Slide 8: Estado Actual del Proyecto -->
+        <div class="slide" id="slide-8">
+            <!-- Contenido generado dinámicamente por app.js -->
+        </div>
+
+
+    <!-- Controles de navegación: permite avanzar y retroceder entre slides -->
+        <div class="navigation">
+            <button id="prevBtn" onclick="changeSlide(-1)">Anterior</button>
+            <button id="nextBtn" onclick="changeSlide(1)">Siguiente</button>
+        </div>
+
+    </div>
+
+    <div class="counter" id="slideCounter">1/1"></div>
+
+    <!-- Footer corporativo fijo: logo, nombre de la presentación, fecha y confidencialidad -->
+    <footer class="brand-footer" aria-hidden="false">
+        <div class="meta" style="justify-content: flex-start;">
+            <img src="logo.png" alt="logo" class="small-logo" onerror="this.style.display='none'" style="width: 80px; opacity: 0.7;">
+        </div>
+        <div class="meta" style="font-size: 0.85rem;">
+            <div class="company">Validación de Software KabiService - Medtech</div>
+            <span class="sep" aria-hidden="true"></span>
+            <div class="date" id="docDate">--</div>
+            <span class="sep" aria-hidden="true"></span>
+            <div class="legal">Confidencial - Fresenius Kabi</div>
+        </div>
+    </footer>
+
+    <!-- Scripts externos -->
+    <script src="gantt-chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
